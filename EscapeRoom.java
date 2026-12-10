@@ -81,7 +81,7 @@ public class EscapeRoom
         score++;
       }
       else if (input.equals("pickup") || input.equals("p"))
-{
+      {
         // pick up a prize at current loation and adds positive prizeVal or negative penalty
         score += game.pickupPrize();
       }
@@ -90,6 +90,12 @@ public class EscapeRoom
         /* uncomment when user quits */
         //  uncommented so the while loop stops
         play = false;
+      }
+      // invalid command penalty
+      else
+      {
+        System.out.println("invalid command, points deducted");
+        score -= 5;
       }
     }
 
