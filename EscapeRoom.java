@@ -1,10 +1,3 @@
-/*
-* Problem 1: Escape Room
-* 
-* V1.0
-* 10/10/2019
-* Copyright(c) 2019 PLTW to present. All rights reserved
-*/
 import java.util.Scanner;
 
 /**
@@ -59,25 +52,25 @@ public class EscapeRoom
       System.out.print("Enter command:");
       String input = UserInput.getValidInput(validCommands);
 
-	    /* process user commands*/
+      /* process user commands*/
 
       //  .equals compares String contents (== would not work for Strings)
       // each command has a full word and a shortcut joined with || (compound Boolean)
       if (input.equals("right") || input.equals("r"))
       {
-        //  move right one space; movePlayer returns a penalty to add to score
+        // move right one space; movePlayer returns a penalty (or 0) to add to score
         score += game.movePlayer(m, 0);
         score++;
       }
       else if (input.equals("left") || input.equals("l"))
       {
-        //  move left one space
+        // move left one space
         score += game.movePlayer(-m, 0);
         score++;
       }
       else if (input.equals("up") || input.equals("u"))
       {
-        //  up is negative y because y increases going down the screen
+        // up is negative y because y increases going down the screen
         score += game.movePlayer(0, -m);
         score++;
       }
@@ -86,6 +79,11 @@ public class EscapeRoom
         //  move down one space
         score += game.movePlayer(0, m);
         score++;
+      }
+      else if (input.equals("pickup") || input.equals("p"))
+{
+        // pick up a prize at current loation and adds positive prizeVal or negative penalty
+        score += game.pickupPrize();
       }
       else if (input.equals("quit") || input.equals("q"))
       {
