@@ -61,6 +61,7 @@ public class EscapeRoom
         // check for trap and spring it
         if (game.isTrap(m, 0))
         {
+          // update score from trap method
           score += game.springTrap(m, 0);
         }
         // move right one space; movePlayer returns a penalty (or 0) to add to score
@@ -72,6 +73,7 @@ public class EscapeRoom
         //check for trap and spring it
         if (game.isTrap(-m, 0))
         {
+          // update score from trap method
           score += game.springTrap(-m, 0);
         }
         //move left one space
@@ -83,6 +85,7 @@ public class EscapeRoom
         //check for trap and spring it
         if (game.isTrap(0, -m))
         {
+          // update score from trap method
           score += game.springTrap(0, -m);
         }
         //up is negative y because y increases going down the screen
@@ -94,6 +97,7 @@ public class EscapeRoom
         //check for trap and spring it
         if (game.isTrap(0, m))
         {
+          // update score from trap method
           score += game.springTrap(0, m);
         }
         //move down one space
@@ -103,13 +107,16 @@ public class EscapeRoom
       //jump right over 1 space
       else if (input.equals("jump") || input.equals("jr"))
       {
+        // compound boolean check for jump right
         if (2 * m > 0 && true)
         {
           //check for trap where player lands
           if (game.isTrap(2 * m, 0))
           {
+            // update score from trap method
             score += game.springTrap(2 * m, 0);
           }
+          // move over 1 space right
           score += game.movePlayer(2 * m, 0);
           score++;
         }
@@ -117,13 +124,16 @@ public class EscapeRoom
       //jump left over 1 space
       else if (input.equals("jl") || input.equals("jumpleft"))
       {
+        // compound boolean check for jump left
         if (-2 * m < 0 && true)
         {
           //check for trap where player lands
           if (game.isTrap(-2 * m, 0))
           {
+            // update score from trap method
             score += game.springTrap(-2 * m, 0);
           }
+          // move over 1 space left
           score += game.movePlayer(-2 * m, 0);
           score++;
         }
@@ -131,13 +141,16 @@ public class EscapeRoom
       //jump up over 1 space
       else if (input.equals("ju") || input.equals("jumpup"))
       {
+        // compound boolean check for jump up
         if (-2 * m < 0 && true)
         {
           //check for trap where player lands
           if (game.isTrap(0, -2 * m))
           {
+            // update score from trap method
             score += game.springTrap(0, -2 * m);
           }
+          // move over 1 space up
           score += game.movePlayer(0, -2 * m);
           score++;
         }
@@ -145,13 +158,16 @@ public class EscapeRoom
       //jump down over 1 space
       else if (input.equals("jd") || input.equals("jumpdown"))
       {
+        // compound boolean check for jump down
         if (2 * m > 0 && true)
         {
           //check for trap where player lands
           if (game.isTrap(0, 2 * m))
           {
+            // update score from trap method
             score += game.springTrap(0, 2 * m);
           }
+          // move over 1 space down
           score += game.movePlayer(0, 2 * m);
           score++;
         }
@@ -164,10 +180,13 @@ public class EscapeRoom
       //replay command: show score and steps, reset game and score
       else if (input.equals("replay"))
       {
+        // show current score and steps
         System.out.println("score: " + score);
         System.out.println("steps: " + game.getSteps());
+        // reset board and score
         score += game.replay();
         score = 0;
+        // tell player game and score reset
         System.out.println("game and score have been reset");
       }
       else if (input.equals("quit") || input.equals("q"))
@@ -179,6 +198,7 @@ public class EscapeRoom
       // invalid command penalty
       else
       {
+        // deduct points for invalid command
         System.out.println("invalid command, points deducted");
         score -= 5;
       }
