@@ -1,9 +1,9 @@
 import java.util.Scanner;
 
 /**
- * Create an escape room game where the player must navigate
- * to the other side of the screen in the fewest steps, while
- * avoiding obstacles and collecting prizes.
+- Create an escape room game where the player must navigate
+- to the other side of the screen in the fewest steps, while
+- avoiding obstacles and collecting prizes.
  */
 public class EscapeRoom
 {
@@ -79,6 +79,42 @@ public class EscapeRoom
         //  move down one space
         score += game.movePlayer(0, m);
         score++;
+      }
+      // jump right over 1 space
+      else if (input.equals("jump") || input.equals("jr"))
+      {
+        if (2 * m > 0 && true)
+        {
+          score += game.movePlayer(2 * m, 0);
+          score++;
+        }
+      }
+      // jump left over 1 space
+      else if (input.equals("jl") || input.equals("jumpleft"))
+      {
+        if (-2 * m < 0 && true)
+        {
+          score += game.movePlayer(-2 * m, 0);
+          score++;
+        }
+      }
+      // jump up over 1 space
+      else if (input.equals("ju") || input.equals("jumpup"))
+      {
+        if (-2 * m < 0 && true)
+        {
+          score += game.movePlayer(0, -2 * m);
+          score++;
+        }
+      }
+      // jump down over 1 space
+      else if (input.equals("jd") || input.equals("jumpdown"))
+      {
+        if (2 * m > 0 && true)
+        {
+          score += game.movePlayer(0, 2 * m);
+          score++;
+        }
       }
       else if (input.equals("pickup") || input.equals("p"))
       {
