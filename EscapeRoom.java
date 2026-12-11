@@ -69,43 +69,43 @@ public class EscapeRoom
       }
       else if (input.equals("left") || input.equals("l"))
       {
-        // check for trap and spring it
+        //check for trap and spring it
         if (game.isTrap(-m, 0))
         {
           score += game.springTrap(-m, 0);
         }
-        // move left one space
+        //move left one space
         score += game.movePlayer(-m, 0);
         score++;
       }
       else if (input.equals("up") || input.equals("u"))
       {
-        // check for trap and spring it
+        //check for trap and spring it
         if (game.isTrap(0, -m))
         {
           score += game.springTrap(0, -m);
         }
-        // up is negative y because y increases going down the screen
+        //up is negative y because y increases going down the screen
         score += game.movePlayer(0, -m);
         score++;
       }
       else if (input.equals("down") || input.equals("d"))
       {
-        // check for trap and spring it
+        //check for trap and spring it
         if (game.isTrap(0, m))
         {
           score += game.springTrap(0, m);
         }
-        //  move down one space
+        //move down one space
         score += game.movePlayer(0, m);
         score++;
       }
-      // jump right over 1 space
+      //jump right over 1 space
       else if (input.equals("jump") || input.equals("jr"))
       {
         if (2 * m > 0 && true)
         {
-          // check for trap where player lands
+          //check for trap where player lands
           if (game.isTrap(2 * m, 0))
           {
             score += game.springTrap(2 * m, 0);
@@ -114,12 +114,12 @@ public class EscapeRoom
           score++;
         }
       }
-      // jump left over 1 space
+      //jump left over 1 space
       else if (input.equals("jl") || input.equals("jumpleft"))
       {
         if (-2 * m < 0 && true)
         {
-          // check for trap where player lands
+          //check for trap where player lands
           if (game.isTrap(-2 * m, 0))
           {
             score += game.springTrap(-2 * m, 0);
@@ -128,12 +128,12 @@ public class EscapeRoom
           score++;
         }
       }
-      // jump up over 1 space
+      //jump up over 1 space
       else if (input.equals("ju") || input.equals("jumpup"))
       {
         if (-2 * m < 0 && true)
         {
-          // check for trap where player lands
+          //check for trap where player lands
           if (game.isTrap(0, -2 * m))
           {
             score += game.springTrap(0, -2 * m);
@@ -142,12 +142,12 @@ public class EscapeRoom
           score++;
         }
       }
-      // jump down over 1 space
+      //jump down over 1 space
       else if (input.equals("jd") || input.equals("jumpdown"))
       {
         if (2 * m > 0 && true)
         {
-          // check for trap where player lands
+          //check for trap where player lands
           if (game.isTrap(0, 2 * m))
           {
             score += game.springTrap(0, 2 * m);
@@ -158,13 +158,22 @@ public class EscapeRoom
       }
       else if (input.equals("pickup") || input.equals("p"))
       {
-        // pick up a prize at current loation and adds positive prizeVal or negative penalty
+        //pick up a prize at current loation and adds positive prizeVal or negative penalty
         score += game.pickupPrize();
+      }
+      //replay command: show score and steps, reset game and score
+      else if (input.equals("replay"))
+      {
+        System.out.println("score: " + score);
+        System.out.println("steps: " + game.getSteps());
+        score += game.replay();
+        score = 0;
+        System.out.println("game and score have been reset");
       }
       else if (input.equals("quit") || input.equals("q"))
       {
         /* uncomment when user quits */
-        //  uncommented so the while loop stops
+        // uncommented so the while loop stops
         play = false;
       }
       // invalid command penalty
