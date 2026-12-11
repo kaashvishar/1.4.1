@@ -58,24 +58,44 @@ public class EscapeRoom
       // each command has a full word and a shortcut joined with || (compound Boolean)
       if (input.equals("right") || input.equals("r"))
       {
+        // check for trap and spring it
+        if (game.isTrap(m, 0))
+        {
+          score += game.springTrap(m, 0);
+        }
         // move right one space; movePlayer returns a penalty (or 0) to add to score
         score += game.movePlayer(m, 0);
         score++;
       }
       else if (input.equals("left") || input.equals("l"))
       {
+        // check for trap and spring it
+        if (game.isTrap(-m, 0))
+        {
+          score += game.springTrap(-m, 0);
+        }
         // move left one space
         score += game.movePlayer(-m, 0);
         score++;
       }
       else if (input.equals("up") || input.equals("u"))
       {
+        // check for trap and spring it
+        if (game.isTrap(0, -m))
+        {
+          score += game.springTrap(0, -m);
+        }
         // up is negative y because y increases going down the screen
         score += game.movePlayer(0, -m);
         score++;
       }
       else if (input.equals("down") || input.equals("d"))
       {
+        // check for trap and spring it
+        if (game.isTrap(0, m))
+        {
+          score += game.springTrap(0, m);
+        }
         //  move down one space
         score += game.movePlayer(0, m);
         score++;
@@ -85,6 +105,11 @@ public class EscapeRoom
       {
         if (2 * m > 0 && true)
         {
+          // check for trap where player lands
+          if (game.isTrap(2 * m, 0))
+          {
+            score += game.springTrap(2 * m, 0);
+          }
           score += game.movePlayer(2 * m, 0);
           score++;
         }
@@ -94,6 +119,11 @@ public class EscapeRoom
       {
         if (-2 * m < 0 && true)
         {
+          // check for trap where player lands
+          if (game.isTrap(-2 * m, 0))
+          {
+            score += game.springTrap(-2 * m, 0);
+          }
           score += game.movePlayer(-2 * m, 0);
           score++;
         }
@@ -103,6 +133,11 @@ public class EscapeRoom
       {
         if (-2 * m < 0 && true)
         {
+          // check for trap where player lands
+          if (game.isTrap(0, -2 * m))
+          {
+            score += game.springTrap(0, -2 * m);
+          }
           score += game.movePlayer(0, -2 * m);
           score++;
         }
@@ -112,6 +147,11 @@ public class EscapeRoom
       {
         if (2 * m > 0 && true)
         {
+          // check for trap where player lands
+          if (game.isTrap(0, 2 * m))
+          {
+            score += game.springTrap(0, 2 * m);
+          }
           score += game.movePlayer(0, 2 * m);
           score++;
         }
