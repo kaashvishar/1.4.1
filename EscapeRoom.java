@@ -54,7 +54,7 @@ public class EscapeRoom
 
       // get user command and validate
       System.out.print("Enter command:");
-      String input = UserInput.getLine().toLowerCase();
+      String input = in.nextLine().toLowerCase();
 
       // check for trap after successful movement
       if (moved && game.isTrap(0, 0))
