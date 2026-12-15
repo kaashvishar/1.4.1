@@ -1,9 +1,9 @@
 import java.util.Scanner;
 
 /**
- * Create an escape room game where the player must navigate
- * to the other side of the screen in the fewest steps, while
- * avoiding obstacles and collecting prizes.
+- Create an escape room game where the player must navigate
+- to the other side of the screen in the fewest steps, while
+- avoiding obstacles and collecting prizes.
  */
 public class EscapeRoom
 {
@@ -217,33 +217,4 @@ public class EscapeRoom
         score += game.replay();
 
         // show current score and steps
-        System.out.println("score: " + score);
-        System.out.println("steps: " + steps);
-
-        // reset score
-        score = 0;
-
-        // tell player game and score reset
-        System.out.println("game and score have been reset");
-      }
-      else if (input.equals("quit") || input.equals("q"))
-      {
-        /* uncomment when user quits */
-        // uncommented so the while loop stops
-        play = false;
-      }
-      // invalid command penalty
-      else
-      {
-        // deduct points for invalid command
-        System.out.println("invalid command, points deducted");
-        score -= 5;
-      }
-    }
-
-    score += game.endGame();
-
-    System.out.println("score=" + score);
-    System.out.println("steps=" + game.getSteps());
-  }
-}
+        System.out.println("score: " +
