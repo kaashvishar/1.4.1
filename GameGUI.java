@@ -14,10 +14,10 @@ import javax.imageio.ImageIO;
 import java.util.Random;
 
 /**
- * A Game board on which to place and move players.
- * 
- * @author PLTW
- * @version 1.0
+- A Game board on which to place and move players.
+- 
+- @author PLTW
+- @version 1.0
  */
 public class GameGUI extends JComponent
 {
@@ -63,8 +63,8 @@ public class GameGUI extends JComponent
   private JFrame frame;
 
   /**
-   * Constructor for the GameGUI class.
-   * Creates a frame with a background image and a player that will move around the board.
+- Constructor for the GameGUI class.
+- Creates a frame with a background image and a player that will move around the board.
    */
   public GameGUI()
   {
@@ -105,8 +105,8 @@ public class GameGUI extends JComponent
   }
 
  /**
-  * After a GameGUI object is created, this method adds the walls, prizes, and traps to the gameboard.
-  * Note that traps and prizes may occupy the same location.
+- After a GameGUI object is created, this method adds the walls, prizes, and traps to the gameboard.
+- Note that traps and prizes may occupy the same location.
   */
   public void createBoard()
   {
@@ -121,16 +121,16 @@ public class GameGUI extends JComponent
   }
 
   /**
-   * Increment/decrement the player location by the amount designated.
-   * This method checks for bumping into walls and going off the grid,
-   * both of which result in a penalty.
-   * <P>
-   * precondition: amount to move is not larger than the board, otherwise player may appear to disappear
-   * postcondition: increases number of steps even if the player did not actually move (e.g. bumping into a wall)
-   * <P>
-   * @param incrx amount to move player in x direction
-   * @param incry amount to move player in y direction
-   * @return penalty score for hitting a wall or potentially going off the grid, 0 otherwise
+- Increment/decrement the player location by the amount designated.
+- This method checks for bumping into walls and going off the grid,
+- both of which result in a penalty.
+- <P>
+- precondition: amount to move is not larger than the board, otherwise player may appear to disappear
+- postcondition: increases number of steps even if the player did not actually move (e.g. bumping into a wall)
+- <P>
+- @param incrx amount to move player in x direction
+- @param incry amount to move player in y direction
+- @return penalty score for hitting a wall or potentially going off the grid, 0 otherwise
    */
   public int movePlayer(int incrx, int incry)
   {
@@ -191,14 +191,14 @@ public class GameGUI extends JComponent
   }
 
   /**
-   * Check for a trap where the player will land
+- Check for a trap where the player will land
    *
-   * <P>
-   * precondition: newx and newy must be the amount a player regularly moves, otherwise an existing trap may go undetected
-   * <P>
-   * @param newx a location indicating the space to the right or left of the player
-   * @param newy a location indicating the space above or below the player
-   * @return true if the new location has a trap that has not been sprung, false otherwise
+- <P>
+- precondition: newx and newy must be the amount a player regularly moves, otherwise an existing trap may go undetected
+- <P>
+- @param newx a location indicating the space to the right or left of the player
+- @param newy a location indicating the space above or below the player
+- @return true if the new location has a trap that has not been sprung, false otherwise
    */
   public boolean isTrap(int newx, int newy)
   {
@@ -224,14 +224,14 @@ public class GameGUI extends JComponent
   }
 
   /**
-   * Spring the trap. Traps can only be sprung once and attempts to spring
-   * a sprung task results in a penalty.
-   * <P>
-   * precondition: newx and newy must be the amount a player regularly moves, otherwise an existing trap may go unsprung
-   * <P>
-   * @param newx a location indicating the space to the right or left of the player
-   * @param newy a location indicating the space above or below the player
-   * @return a positive score if a trap is sprung, otherwise a negative penalty for trying to spring a non-existent trap
+- Spring the trap. Traps can only be sprung once and attempts to spring
+- a sprung task results in a penalty.
+- <P>
+- precondition: newx and newy must be the amount a player regularly moves, otherwise an existing trap may go unsprung
+- <P>
+- @param newx a location indicating the space to the right or left of the player
+- @param newy a location indicating the space above or below the player
+- @return a positive score if a trap is sprung, otherwise a negative penalty for trying to spring a non-existent trap
    */
   public int springTrap(int newx, int newy)
   {
@@ -259,9 +259,9 @@ public class GameGUI extends JComponent
   }
 
   /**
-   * Pickup a prize and score points. If no prize is in that location, this results in a penalty.
-   * <P>
-   * @return positive score if a location had a prize to be picked up, otherwise a negative penalty
+- Pickup a prize and score points. If no prize is in that location, this results in a penalty.
+- <P>
+- @return positive score if a location had a prize to be picked up, otherwise a negative penalty
    */
   public int pickupPrize()
   {
@@ -285,9 +285,9 @@ public class GameGUI extends JComponent
   }
 
   /**
-   * Return the numbers of steps the player has taken.
-   * <P>
-   * @return the number of steps
+- Return the numbers of steps the player has taken.
+- <P>
+- @return the number of steps
    */
   public int getSteps()
   {
@@ -295,11 +295,11 @@ public class GameGUI extends JComponent
   }
   
   /**
-   * Set the designated number of prizes in the game.  This can be used to customize the gameboard configuration.
-   * <P>
-   * precondition p must be a positive, non-zero integer
-   * <P>
-   * @param p number of prizes to create
+- Set the designated number of prizes in the game.  This can be used to customize the gameboard configuration.
+- <P>
+- precondition p must be a positive, non-zero integer
+- <P>
+- @param p number of prizes to create
    */
   public void setPrizes(int p) 
   {
@@ -307,11 +307,11 @@ public class GameGUI extends JComponent
   }
   
   /**
-   * Set the designated number of traps in the game. This can be used to customize the gameboard configuration.
-   * <P>
-   * precondition t must be a positive, non-zero integer
-   * <P>
-   * @param t number of traps to create
+- Set the designated number of traps in the game. This can be used to customize the gameboard configuration.
+- <P>
+- precondition t must be a positive, non-zero integer
+- <P>
+- @param t number of traps to create
    */
   public void setTraps(int t) 
   {
@@ -319,11 +319,11 @@ public class GameGUI extends JComponent
   }
   
   /**
-   * Set the designated number of walls in the game. This can be used to customize the gameboard configuration.
-   * <P>
-   * precondition t must be a positive, non-zero integer
-   * <P>
-   * @param w number of walls to create
+- Set the designated number of walls in the game. This can be used to customize the gameboard configuration.
+- <P>
+- precondition t must be a positive, non-zero integer
+- <P>
+- @param w number of walls to create
    */
   public void setWalls(int w) 
   {
@@ -331,10 +331,10 @@ public class GameGUI extends JComponent
   }
 
   /**
-   * Reset the board to replay existing game. The method can be called at any time but results in a penalty if called
-   * before the player reaches the far right wall.
-   * <P>
-   * @return positive score for reaching the far right wall, penalty otherwise
+- Reset the board to replay existing game. The method can be called at any time but results in a penalty if called
+- before the player reaches the far right wall.
+- <P>
+- @return positive score for reaching the far right wall, penalty otherwise
    */
   public int replay()
   {
@@ -356,9 +356,9 @@ public class GameGUI extends JComponent
   }
 
  /**
-  * End the game, checking if the player made it to the far right wall.
-  * <P>
-  * @return positive score for reaching the far right wall, penalty otherwise
+- End the game, checking if the player made it to the far right wall.
+- <P>
+- @return positive score for reaching the far right wall, penalty otherwise
   */
   public int endGame() 
   {
@@ -372,7 +372,7 @@ public class GameGUI extends JComponent
   /*------------------- public methods not to be called as part of API -------------------*/
 
   /** 
-   * For internal use and should not be called directly: Users graphics buffer to paint board elements.
+- For internal use and should not be called directly: Users graphics buffer to paint board elements.
    */
   public void paintComponent(Graphics g) {
     super.paintComponent(g);
@@ -408,15 +408,23 @@ public class GameGUI extends JComponent
     }
    
     // draw player, saving its location
-    g.drawImage(player, x, y, 40,40, null);
+    if (player != null)
+    {
+      g.drawImage(player, x, y, 40, 40, null);
+    }
+    else
+    {
+      g2.setPaint(Color.BLUE);
+      g2.fillOval(x, y, 40, 40);
+    }
     playerLoc.setLocation(x,y);
   }
 
   /*------------------- private methods -------------------*/
 
   /*
-   * Add randomly placed prizes to be picked up.
-   * Note:  prizes and traps may occupy the same location, with traps hiding prizes
+- Add randomly placed prizes to be picked up.
+- Note:  prizes and traps may occupy the same location, with traps hiding prizes
    */
   private void createPrizes()
   {
@@ -434,8 +442,8 @@ public class GameGUI extends JComponent
   }
 
   /*
-   * Add randomly placed traps to the board. They will be painted white and appear invisible.
-   * Note:  prizes and traps may occupy the same location, with traps hiding prizes
+- Add randomly placed traps to the board. They will be painted white and appear invisible.
+- Note:  prizes and traps may occupy the same location, with traps hiding prizes
    */
   private void createTraps()
   {
@@ -453,7 +461,7 @@ public class GameGUI extends JComponent
   }
 
   /*
-   * Add walls to the board in random locations 
+- Add walls to the board in random locations 
    */
   private void createWalls()
   {
@@ -481,8 +489,8 @@ public class GameGUI extends JComponent
   }
 
   /**
-   * Checks if player as at the far right of the board 
-   * @return positive score for reaching the far right wall, penalty otherwise
+- Checks if player as at the far right of the board 
+- @return positive score for reaching the far right wall, penalty otherwise
    */
   private int playerAtEnd() 
   {
